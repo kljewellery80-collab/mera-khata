@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d3fa8">
+<title>Mera Khata — Udhar Bahi Khata</title>
+<style>
+:root{--pri:#1d3fa8;--pri2:#2f56d6;--bg:#f2f4f8;--card:#fff;--ink:#17202e;--mut:#6b7385;--line:#e5e8ef;--green:#0a8a43;--greenS:#e6f6ec;--red:#d32f2f;--redS:#fdecec;--amber:#b26a00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--pri);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:10}
+.top .row{display:flex;align-items:center;gap:10px}
+.top h1{font-size:19px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{font-size:12.5px;opacity:.85}
+.tb{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;padding:8px 10px;font-weight:600;cursor:pointer}
+.back{background:none;border:0;color:#fff;font-size:24px;padding:0 6px 0 0;cursor:pointer;line-height:1}
+.tabs{display:flex;margin-top:12px;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}
+.tabs button{flex:1;border:0;background:none;color:#dbe4ff;padding:9px;border-radius:9px;font-weight:700;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--pri)}
+.wrap{padding:14px;max-width:720px;margin:auto}
+.sum{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(20,30,60,.07);overflow:hidden;margin-bottom:14px}
+.sum>div{padding:14px 16px}
+.sum>div+div{border-left:1px solid var(--line)}
+.sum .l{font-size:12.5px;color:var(--mut);font-weight:600}
+.sum .v{font-size:22px;font-weight:800;margin-top:2px}
+.g{color:var(--green)}.r{color:var(--red)}
+.search{display:flex;gap:8px;margin-bottom:10px}
+.search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;outline:none}
+.search select{flex:none;max-width:40%;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:#fff}
+.list{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:last-child{border-bottom:0}
+.av{width:42px;height:42px;border-radius:50%;background:#e5ebff;color:var(--pri);display:grid;place-items:center;font-weight:800;flex:none;font-size:17px}
+.item .n{font-weight:700}
+.item .s{font-size:12.5px;color:var(--mut)}
+.item .amt{text-align:right;font-weight:800}
+.item .amt small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.f1{flex:1;min-width:0}
+.empty{padding:40px 20px;text-align:center;color:var(--mut)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--pri);color:#fff;border:0;border-radius:30px;padding:14px 20px;font-weight:800;box-shadow:0 8px 24px rgba(29,63,168,.35);cursor:pointer;z-index:9}
+nav.bn{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.bn a{flex:1;text-align:center;padding:9px 0 8px;text-decoration:none;color:var(--mut);font-size:11.5px;font-weight:700}
+nav.bn a i{display:block;font-style:normal;font-size:21px;line-height:1.2}
+nav.bn a.on{color:var(--pri)}
+.bal{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(20,30,60,.06);display:flex;align-items:center;gap:10px}
+.bal .v{font-size:26px;font-weight:800}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.acts button{background:#fff;border:0;border-radius:14px;padding:10px 4px;font-size:12px;font-weight:700;color:var(--pri);cursor:pointer;box-shadow:0 2px 8px rgba(20,30,60,.05)}
+.acts button i{display:block;font-style:normal;font-size:20px}
+.led{background:#fff;border-radius:16px;overflow:hidden}
+.led .h,.led .e{display:grid;grid-template-columns:1fr 92px 92px;align-items:center}
+.led .h{font-size:11.5px;font-weight:800;color:var(--mut);background:#f7f8fb;padding:8px 12px;text-transform:uppercase}
+.led .h span:nth-child(2),.led .h span:nth-child(3){text-align:right}
+.led .e{border-top:1px solid var(--line);padding:11px 12px;cursor:pointer}
+.led .e .d{font-size:12px;color:var(--mut)}
+.led .e .c{text-align:right;font-weight:800}
+.led .e .c.gv{color:var(--red);background:var(--redS);margin:-11px 0;padding:11px 8px;height:calc(100% + 22px);display:flex;align-items:center;justify-content:flex-end}
+.led .e .c.gt{color:var(--green);background:var(--greenS);margin:-11px 0;padding:11px 8px;height:calc(100% + 22px);display:flex;align-items:center;justify-content:flex-end}
+.led .e .rb{font-size:11.5px;color:var(--mut);margin-top:2px}
+.dsep{padding:6px 12px;font-size:12px;font-weight:700;color:var(--mut);background:#f7f8fb;border-top:1px solid var(--line)}
+.bottom2{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:11}
+.bottom2 button{border:0;border-radius:12px;padding:15px;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.bgv{background:var(--red)}.bgt{background:var(--green)}
+.ov{position:fixed;inset:0;background:rgba(10,15,30,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet h2{margin:0 0 14px;font-size:18px}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:5px}
+.fld input,.fld select,.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff;outline:none;font-size:16px}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--pri2)}
+.big input{font-size:28px;font-weight:800;padding:12px 14px}
+.btns{display:flex;gap:10px;margin-top:6px}
+.btn{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:13px;font-weight:800;cursor:pointer}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.rd{color:var(--red);border-color:#f3c3c3}
+.btn.gn{background:var(--green);border-color:var(--green);color:#fff}
+.btn.rf{background:var(--red);border-color:var(--red);color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px;font-weight:800;cursor:pointer}
+.seg button.on.gv{background:var(--redS);border-color:var(--red);color:var(--red)}
+.seg button.on.gt{background:var(--greenS);border-color:var(--green);color:var(--green)}
+.seg button.on.nt{background:#e8edff;border-color:var(--pri);color:var(--pri)}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+.card h3{margin:0 0 10px;font-size:16px}
+.rowb{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.rowb:last-child{border-bottom:0}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#17202e;color:#fff;padding:10px 16px;border-radius:12px;z-index:99;font-weight:600;max-width:88vw;text-align:center}
+.pin{position:fixed;inset:0;background:var(--pri);z-index:100;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.pin .dots{display:flex;gap:14px}.pin .dots i{width:16px;height:16px;border-radius:50%;border:2px solid #fff}.pin .dots i.f{background:#fff}
+.pin .kp{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+.pin .kp button{height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;font-weight:700;cursor:pointer}
+.thumb{width:100%;border-radius:12px;margin-top:8px}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#eef1f7;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut)}
+a.lnk{color:var(--pri);font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ---------------- storage ---------------- */
+const NATIVE=window.Android||null;
+const K='merakhata_v1';
+const blank=()=>({biz:{name:'',phone:''},lang:'hi',pin:'',parties:[],entries:[],cash:[]});
+function load(){let j=null;if(NATIVE){try{j=NATIVE.loadData()}catch(e){}}if(!j){try{j=localStorage.getItem(K)}catch(e){}}try{const d=JSON.parse(j);if(d&&d.parties)return Object.assign(blank(),d)}catch(e){}return blank()}
+let D=load();
+function persist(){const j=JSON.stringify(D);try{localStorage.setItem(K,j)}catch(e){}if(NATIVE){try{NATIVE.saveData(j)}catch(e){}}}
+// photos
+let idbP=null;function idb(){if(!idbP)idbP=new Promise((res,rej)=>{try{const r=indexedDB.open('merakhata_photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return idbP}
+async function savePhoto(id,data){if(NATIVE){try{NATIVE.savePhoto(id,data);return}catch(e){}}try{const db=await idb();db.transaction('p','readwrite').objectStore('p').put(data,id)}catch(e){toast('Photo save nahi hua')}}
+async function getPhoto(id){if(NATIVE){try{return NATIVE.getPhoto(id)||null}catch(e){}}try{const db=await idb();return await new Promise(r=>{const q=db.transaction('p').objectStore('p').get(id);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}}
+function compress(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{let w=img.width,h=img.height,m=1280;if(Math.max(w,h)>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.7))};img.onerror=rej;img.src=u})}
+async function saveFile(name,mime,text){
+  if(NATIVE){try{const p=String(NATIVE.saveFile(name,mime,text));toast(p.startsWith('ERROR')?p:L('saved')+': '+p)}catch(e){toast('Error: '+e)}return}
+  const C=window.claude;if(C&&C.use){try{const dl=await C.use('downloads');if(dl){await dl.save({filename:name,data:text});return}}catch(e){if(e&&e.code==='declined')return}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Download not available here')}
+}
+function shareText(text){if(NATIVE){try{NATIVE.shareText(text);return}catch(e){}}if(navigator.share){navigator.share({text}).catch(()=>{});return}copy(text)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast(L('copied'))}catch(e){toast('Copy not available')}}
+function openUrl(u){if(NATIVE){try{NATIVE.openUrl(u);return}catch(e){}}const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+
+/* ---------------- i18n ---------------- */
+const TX={
+en:{customers:'Customers',suppliers:'Suppliers',willGet:'You will get',willGive:'You will give',addCustomer:'Add Customer',addSupplier:'Add Supplier',search:'Search name or phone',gave:'You gave',got:'You got',settled:'Settled',reminder:'Reminder',call:'Call',report:'Report',edit:'Edit',cashbook:'Cashbook',cashIn:'Cash In',cashOut:'Cash Out',reports:'Reports',settings:'Settings',parties:'Khata',amount:'Amount (₹)',note:'Details (items, bill no.)',date:'Date',save:'Save',cancel:'Cancel',del:'Delete',name:'Name',phone:'Mobile number',bizName:'Business name',bizPhone:'Business mobile',today:'Today',total:'Total',entries:'entries',noParties:'No customers yet',noPartiesSub:'Add a customer, then record “You gave” (udhar) or “You got” (payment).',noEntries:'No entries yet. Tap “You gave” or “You got” below.',balance:'Balance',photo:'Bill photo (optional)',sortBy:'Sort',srtRecent:'Recent',srtHigh:'Highest amount',srtName:'Name A–Z',type:'Type',customer:'Customer',supplier:'Supplier',confirmDel:'Delete this?',confirmDelParty:'Delete this party and all its entries?',inHand:'Cash in hand',mode:'Mode',cash:'Cash',online:'Online / UPI',from:'From',to:'To',netBal:'Net balance',totalGave:'Total given',totalGot:'Total received',exportCsv:'Download CSV',shareSum:'Share summary',backup:'Download backup',restore:'Restore backup',language:'Language',pinLock:'App lock PIN',setPin:'Set 4-digit PIN',removePin:'Remove PIN',enterPin:'Enter PIN',wrongPin:'Wrong PIN',saved:'Saved',copied:'Copied',sendWa:'Send on WhatsApp',shareStmt:'Share statement',noPhone:'Add a mobile number first',viewPhoto:'View bill',erase:'Erase all data',about:'All data stays on this phone. Take a backup regularly.',dueOn:'Due date (optional)',due:'Due',overdue:'Overdue',all:'All',thisMonth:'This month',lastMonth:'Last month',restoreOk:'Backup restored',badFile:'Invalid backup file'},
+hi:{customers:'ग्राहक',suppliers:'सप्लायर',willGet:'आपको मिलेंगे',willGive:'आपको देने हैं',addCustomer:'ग्राहक जोड़ें',addSupplier:'सप्लायर जोड़ें',search:'नाम या मोबाइल खोजें',gave:'आपने दिए',got:'आपको मिले',settled:'हिसाब बराबर',reminder:'याद दिलाएँ',call:'कॉल',report:'रिपोर्ट',edit:'बदलें',cashbook:'रोकड़ बही',cashIn:'नकद आया',cashOut:'नकद गया',reports:'रिपोर्ट',settings:'सेटिंग',parties:'खाता',amount:'रकम (₹)',note:'विवरण (सामान, बिल नं.)',date:'तारीख',save:'सेव करें',cancel:'रद्द',del:'हटाएँ',name:'नाम',phone:'मोबाइल नंबर',bizName:'दुकान/बिज़नेस का नाम',bizPhone:'बिज़नेस मोबाइल',today:'आज',total:'कुल',entries:'एंट्री',noParties:'अभी कोई ग्राहक नहीं',noPartiesSub:'ग्राहक जोड़ें, फिर “आपने दिए” (उधार) या “आपको मिले” (भुगतान) लिखें।',noEntries:'कोई एंट्री नहीं। नीचे “आपने दिए” या “आपको मिले” दबाएँ।',balance:'बाकी',photo:'बिल फोटो (वैकल्पिक)',sortBy:'क्रम',srtRecent:'हाल के',srtHigh:'सबसे ज़्यादा रकम',srtName:'नाम अ–ज्ञ',type:'प्रकार',customer:'ग्राहक',supplier:'सप्लायर',confirmDel:'क्या इसे हटाना है?',confirmDelParty:'यह खाता और इसकी सारी एंट्री हटानी हैं?',inHand:'हाथ में नकद',mode:'तरीका',cash:'नकद',online:'ऑनलाइन / UPI',from:'से',to:'तक',netBal:'कुल बाकी',totalGave:'कुल दिए',totalGot:'कुल मिले',exportCsv:'CSV डाउनलोड',shareSum:'सारांश भेजें',backup:'बैकअप डाउनलोड',restore:'बैकअप वापस लाएँ',language:'भाषा',pinLock:'ऐप लॉक PIN',setPin:'4 अंकों का PIN लगाएँ',removePin:'PIN हटाएँ',enterPin:'PIN डालें',wrongPin:'गलत PIN',saved:'सेव हुआ',copied:'कॉपी हुआ',sendWa:'WhatsApp पर भेजें',shareStmt:'स्टेटमेंट भेजें',noPhone:'पहले मोबाइल नंबर जोड़ें',viewPhoto:'बिल देखें',erase:'सारा डेटा मिटाएँ',about:'सारा डेटा इसी फ़ोन में रहता है। समय-समय पर बैकअप लें।',dueOn:'वसूली की तारीख (वैकल्पिक)',due:'वसूली',overdue:'तारीख निकल गई',all:'सभी',thisMonth:'इस महीने',lastMonth:'पिछले महीने',restoreOk:'बैकअप वापस आ गया',badFile:'गलत बैकअप फ़ाइल'}};
+const L=k=>(TX[D.lang]||TX.en)[k]||TX.en[k]||k;
+
+/* ---------------- helpers ---------------- */
+const $=s=>document.querySelector(s);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const inr=n=>'₹'+Math.abs(num(n)).toLocaleString('en-IN',{maximumFractionDigits:2});
+const ymd=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=s=>s?new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'';
+const sum=(a,f)=>a.reduce((t,x)=>t+num(f(x)),0);
+const initials=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const partyBal=id=>sum(D.entries.filter(e=>e.partyId===id),e=>e.type==='gave'?e.amount:-e.amount);
+const lastAct=id=>{const e=D.entries.filter(x=>x.partyId===id);return e.length?Math.max(...e.map(x=>x.created||0)):0};
+const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===10)d='91'+d;if(d.length===11&&d[0]==='0')d='91'+d.slice(1);return d};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2500)}
+function sheet(html,onOpen){const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="sheet">${html}</div>`;const close=()=>ov.remove();ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-close]'))close()});document.body.appendChild(ov);onOpen&&onOpen(ov.querySelector('.sheet'),close);return close}
+function confirmIt(msg,fn){sheet(`<h2>${esc(msg)}</h2><div class="btns"><button class="btn" data-close>${L('cancel')}</button><button class="btn rf" id="ok">${L('del')}</button></div>`,(s,close)=>{s.querySelector('#ok').onclick=()=>{close();fn()}})}
+
+/* ---------------- state / routing ---------------- */
+let tab='customer',q='',sort='recent',rep={from:'',to:'',type:'all'};
+function route(){const h=location.hash.slice(1)||'home';if(h.startsWith('p-'))return['party',h.slice(2)];return[h,null]}
+function render(){
+  const [v,arg]=route();
+  const html=(V[v]||V.home)(arg);
+  $('#app').innerHTML=html;
+  const pinNeeded=D.pin&&!unlocked;if(pinNeeded)showPin();
+}
+window.addEventListener('hashchange',render);
+function nav(active){const it=[['home','📒',L('parties')],['cash','💵',L('cashbook')],['reports','📊',L('reports')],['settings','⚙️',L('settings')]];return`<nav class="bn">${it.map(([h,i,l])=>`<a href="#${h}" class="${active===h?'on':''}"><i>${i}</i>${l}</a>`).join('')}</nav>`}
+const V={};
+
+/* ---------------- home ---------------- */
+V.home=()=>{
+  const ps=D.parties.filter(p=>p.type===tab);
+  const get=sum(ps,p=>Math.max(0,partyBal(p.id))),give=sum(ps,p=>Math.max(0,-partyBal(p.id)));
+  let list=ps.filter(p=>!q||(p.name+' '+(p.phone||'')).toLowerCase().includes(q.toLowerCase()));
+  list.sort(sort==='name'?(a,b)=>a.name.localeCompare(b.name):sort==='high'?(a,b)=>Math.abs(partyBal(b.id))-Math.abs(partyBal(a.id)):(a,b)=>Math.max(lastAct(b.id),b.created||0)-Math.max(lastAct(a.id),a.created||0));
+  return`<div class="top"><div class="row"><h1>📒 ${esc(D.biz.name||'Mera Khata')}</h1><button class="tb" onclick="D.lang=D.lang==='hi'?'en':'hi';persist();render()">${D.lang==='hi'?'EN':'हिं'}</button></div>
+  <div class="tabs"><button class="${tab==='customer'?'on':''}" onclick="tab='customer';render()">${L('customers')}</button><button class="${tab==='supplier'?'on':''}" onclick="tab='supplier';render()">${L('suppliers')}</button></div></div>
+  <div class="wrap"><div class="sum"><div><div class="l">${L('willGet')}</div><div class="v g">${inr(get)}</div></div><div><div class="l">${L('willGive')}</div><div class="v r">${inr(give)}</div></div></div>
+  <div class="search"><input placeholder="🔍 ${L('search')}" value="${esc(q)}" oninput="q=this.value;const p=this.selectionStart;render();const n=document.querySelector('.search input');n.focus();n.setSelectionRange(p,p)"><select onchange="sort=this.value;render()"><option value="recent" ${sort==='recent'?'selected':''}>${L('srtRecent')}</option><option value="high" ${sort==='high'?'selected':''}>${L('srtHigh')}</option><option value="name" ${sort==='name'?'selected':''}>${L('srtName')}</option></select></div>
+  ${list.length?`<div class="list">${list.map(p=>{const b=partyBal(p.id);const la=lastAct(p.id);const od=p.due&&b>0&&p.due<ymd();return`<div class="item" onclick="location.hash='p-${p.id}'"><div class="av">${esc(initials(p.name))}</div><div class="f1"><div class="n">${esc(p.name)}</div><div class="s">${la?fdate(ymd(new Date(la))):esc(p.phone||'')}${p.due&&b>0?` · <span style="color:${od?'var(--red)':'var(--amber)'}">${od?L('overdue'):L('due')} ${fdate(p.due)}</span>`:''}</div></div><div class="amt ${b>0?'g':b<0?'r':''}">${b?inr(b):'₹0'}<small>${b>0?L('willGet'):b<0?L('willGive'):L('settled')}</small></div></div>`}).join('')}</div>`:`<div class="empty"><b>${ps.length?'—':L('noParties')}</b>${ps.length?'':L('noPartiesSub')}</div>`}
+  </div><button class="fab" onclick="partyForm()">＋ ${tab==='customer'?L('addCustomer'):L('addSupplier')}</button>${nav('home')}`;
+};
+function partyForm(id){const p=id?D.parties.find(x=>x.id===id):{type:tab,name:'',phone:'',due:''};
+  sheet(`<h2>${id?L('edit'):(p.type==='customer'?L('addCustomer'):L('addSupplier'))}</h2>
+  <label class="fld"><span>${L('name')} *</span><input id="pn" value="${esc(p.name)}" autocomplete="off"></label>
+  <label class="fld"><span>${L('phone')}</span><input id="pp" type="tel" inputmode="tel" value="${esc(p.phone)}" placeholder="98XXXXXXXX"></label>
+  <div class="seg"><button class="nt ${p.type==='customer'?'on':''}" data-t="customer">${L('customer')}</button><button class="nt ${p.type==='supplier'?'on':''}" data-t="supplier">${L('supplier')}</button></div>
+  <label class="fld"><span>${L('dueOn')}</span><input id="pd" type="date" value="${esc(p.due||'')}"></label>
+  <div class="btns">${id?`<button class="btn rd" id="pdel">${L('del')}</button>`:`<button class="btn" data-close>${L('cancel')}</button>`}<button class="btn p" id="psave">${L('save')}</button></div>`,(s,close)=>{
+    let type=p.type;s.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{type=b.dataset.t;s.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))});
+    setTimeout(()=>s.querySelector('#pn').focus(),50);
+    s.querySelector('#psave').onclick=()=>{const name=s.querySelector('#pn').value.trim();if(!name)return toast(L('name')+' ?');const o={name,phone:s.querySelector('#pp').value.trim(),type,due:s.querySelector('#pd').value};
+      if(id)Object.assign(p,o);else{o.id=uid();o.created=Date.now();D.parties.push(o);tab=type}persist();close();if(!id)location.hash='p-'+o.id;else render();toast(L('saved'))};
+    if(id)s.querySelector('#pdel').onclick=()=>{close();confirmIt(L('confirmDelParty'),()=>{D.entries=D.entries.filter(e=>e.partyId!==id);D.parties=D.parties.filter(x=>x.id!==id);persist();location.hash='home'})};
+  })}
+
+/* ---------------- party ledger ---------------- */
+V.party=id=>{
+  const p=D.parties.find(x=>x.id===id);if(!p){setTimeout(()=>location.hash='home');return''}
+  const es=D.entries.filter(e=>e.partyId===id).sort((a,b)=>a.date===b.date?(a.created||0)-(b.created||0):a.date<b.date?-1:1);
+  let run=0;es.forEach(e=>{run+=e.type==='gave'?e.amount:-e.amount;e._rb=run});
+  const b=run,rev=[...es].reverse();let lastD='';
+  return`<div class="top"><div class="row"><button class="back" onclick="history.length>1?history.back():location.hash='home'">‹</button><div class="av" style="width:38px;height:38px;background:rgba(255,255,255,.2);color:#fff">${esc(initials(p.name))}</div><div class="f1"><h1>${esc(p.name)}</h1><div class="sub">${esc(p.phone||(p.type==='customer'?L('customer'):L('supplier')))}</div></div><button class="tb" onclick="partyForm('${id}')">✏️</button></div></div>
+  <div class="wrap" style="padding-bottom:90px"><div class="bal"><div class="f1"><div class="note" style="font-weight:700">${b>0?L('willGet'):b<0?L('willGive'):L('settled')}</div><div class="v ${b>0?'g':b<0?'r':''}">${inr(b)}</div>${p.due&&b>0?`<div class="note">${L('due')}: ${fdate(p.due)}</div>`:''}</div><span class="chip">${es.length} ${L('entries')}</span></div>
+  <div class="acts"><button onclick="remind('${id}')"><i>💬</i>${L('reminder')}</button><button onclick="callP('${id}')"><i>📞</i>${L('call')}</button><button onclick="stmt('${id}')"><i>📄</i>${L('report')}</button><button onclick="csvParty('${id}')"><i>⬇️</i>CSV</button></div>
+  <div class="led"><div class="h"><span>${L('entries')}</span><span>${L('gave')}</span><span>${L('got')}</span></div>
+  ${rev.length?rev.map(e=>{const sep=e.date!==lastD?`<div class="dsep">${fdate(e.date)}</div>`:'';lastD=e.date;return sep+`<div class="e" onclick="entryForm('${id}',null,'${e.id}')"><div><div style="font-weight:600">${esc(e.note||'—')} ${e.photo?'📎':''}</div><div class="rb">${L('balance')} ${e._rb>=0?inr(e._rb):'-'+inr(e._rb)}</div></div><div class="c ${e.type==='gave'?'gv':''}">${e.type==='gave'?inr(e.amount):''}</div><div class="c ${e.type==='got'?'gt':''}">${e.type==='got'?inr(e.amount):''}</div></div>`}).join(''):`<div class="empty">${L('noEntries')}</div>`}</div></div>
+  <div class="bottom2"><button class="bgv" onclick="entryForm('${id}','gave')">${L('gave')} ₹</button><button class="bgt" onclick="entryForm('${id}','got')">${L('got')} ₹</button></div>`;
+};
+function entryForm(pid,type,eid){const e=eid?D.entries.find(x=>x.id===eid):{type,amount:'',note:'',date:ymd()};let t=e.type;
+  sheet(`<div class="seg"><button class="gv ${t==='gave'?'on':''}" data-t="gave">${L('gave')}</button><button class="gt ${t==='got'?'on':''}" data-t="got">${L('got')}</button></div>
+  <label class="fld big"><span>${L('amount')}</span><input id="ea" type="number" inputmode="decimal" step="any" value="${esc(e.amount)}" placeholder="0"></label>
+  <label class="fld"><span>${L('note')}</span><input id="en" value="${esc(e.note)}"></label>
+  <label class="fld"><span>${L('date')}</span><input id="ed" type="date" value="${esc(e.date)}"></label>
+  <label class="fld"><span>${L('photo')}</span><input id="ep" type="file" accept="image/*"></label><div id="ephoto"></div>
+  <div class="btns">${eid?`<button class="btn rd" id="edel">${L('del')}</button>`:`<button class="btn" data-close>${L('cancel')}</button>`}<button class="btn ${t==='gave'?'rf':'gn'}" id="esave">${L('save')}</button></div>`,(s,close)=>{
+    const sv=s.querySelector('#esave');s.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{t=b.dataset.t;s.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));sv.className='btn '+(t==='gave'?'rf':'gn')});
+    setTimeout(()=>s.querySelector('#ea').focus(),50);
+    if(e.photo)getPhoto(e.photo).then(d=>{if(d)s.querySelector('#ephoto').innerHTML=`<img class="thumb" src="${d}">`});
+    sv.onclick=async()=>{const amount=num(s.querySelector('#ea').value);if(amount<=0)return toast(L('amount')+' ?');const o={type:t,amount,note:s.querySelector('#en').value.trim(),date:s.querySelector('#ed').value||ymd()};
+      const f=s.querySelector('#ep').files[0];if(f){try{const d=await compress(f);const ph=e.photo||uid();await savePhoto(ph,d);o.photo=ph}catch(err){toast('Photo error')}}
+      if(eid)Object.assign(e,o);else{o.id=uid();o.partyId=pid;o.created=Date.now();D.entries.push(o)}persist();close();render();toast(L('saved'))};
+    if(eid)s.querySelector('#edel').onclick=()=>{close();confirmIt(L('confirmDel'),()=>{D.entries=D.entries.filter(x=>x.id!==eid);persist();render()})};
+  })}
+function remind(id){const p=D.parties.find(x=>x.id===id),b=partyBal(id);if(!p.phone)return toast(L('noPhone'));const biz=D.biz.name||'';
+  const msg=D.lang==='hi'?(b>0?`नमस्ते ${p.name} जी,\n${biz?biz+' के ':''}खाते में आपके ${inr(b)} बाकी हैं।${p.due?' वसूली की तारीख: '+fdate(p.due)+'।':''}\nकृपया जल्द भुगतान करें। धन्यवाद 🙏`:`नमस्ते ${p.name} जी,\n${biz?biz+' के ':''}खाते में हिसाब: ${b<0?'हमें आपको '+inr(b)+' देने हैं':'कोई बाकी नहीं'}। धन्यवाद 🙏`)
+   :(b>0?`Namaste ${p.name},\nYour balance of ${inr(b)} is pending${biz?' with '+biz:''}.${p.due?' Due date: '+fdate(p.due)+'.':''}\nKindly pay at the earliest. Thank you 🙏`:`Namaste ${p.name},\nAccount update${biz?' from '+biz:''}: ${b<0?'we owe you '+inr(b):'no balance pending'}. Thank you 🙏`);
+  openUrl('https://wa.me/'+waNum(p.phone)+'?text='+encodeURIComponent(msg))}
+function callP(id){const p=D.parties.find(x=>x.id===id);if(!p.phone)return toast(L('noPhone'));openUrl('tel:'+p.phone.replace(/[^\d+]/g,''))}
+function stmtText(id){const p=D.parties.find(x=>x.id===id);const es=D.entries.filter(e=>e.partyId===id).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.created||0)-(b.created||0));let run=0;
+  const lines=es.map(e=>{run+=e.type==='gave'?e.amount:-e.amount;return`${fdate(e.date)} | ${e.type==='gave'?L('gave'):L('got')} ${inr(e.amount)}${e.note?' | '+e.note:''} | ${L('balance')} ${run<0?'-':''}${inr(run)}`});
+  return`📒 ${D.biz.name||'Mera Khata'}\n${p.name}${p.phone?' ('+p.phone+')':''}\n\n${lines.join('\n')}\n\n${L('totalGave')}: ${inr(sum(es,e=>e.type==='gave'?e.amount:0))}\n${L('totalGot')}: ${inr(sum(es,e=>e.type==='got'?e.amount:0))}\n${run>0?L('willGet'):run<0?L('willGive'):L('settled')}: ${inr(run)}`}
+function stmt(id){const p=D.parties.find(x=>x.id===id);const t=stmtText(id);sheet(`<h2>${L('report')} — ${esc(p.name)}</h2><pre style="white-space:pre-wrap;background:#f7f8fb;border-radius:12px;padding:12px;font-size:13px;max-height:50vh;overflow:auto">${esc(t)}</pre><div class="btns"><button class="btn" id="sh">${L('shareStmt')}</button>${p.phone?`<button class="btn gn" id="wa">${L('sendWa')}</button>`:''}</div>`,(s)=>{s.querySelector('#sh').onclick=()=>shareText(t);const w=s.querySelector('#wa');if(w)w.onclick=()=>openUrl('https://wa.me/'+waNum(p.phone)+'?text='+encodeURIComponent(t))})}
+const csvCell=v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCsv=rows=>'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\n');
+function csvParty(id){const p=D.parties.find(x=>x.id===id);const es=D.entries.filter(e=>e.partyId===id).sort((a,b)=>a.date<b.date?-1:1);let run=0;const rows=[['Date','Details','You gave','You got','Balance']];es.forEach(e=>{run+=e.type==='gave'?e.amount:-e.amount;rows.push([e.date,e.note,e.type==='gave'?e.amount:'',e.type==='got'?e.amount:'',run])});saveFile(('Khata-'+p.name).replace(/[^\w\- ]/g,'')+'.csv','text/csv',toCsv(rows))}
+
+/* ---------------- cashbook ---------------- */
+V.cash=()=>{const t=ymd();const all=[...D.cash].sort((a,b)=>a.date===b.date?(b.created||0)-(a.created||0):a.date<b.date?1:-1);
+  const inT=sum(D.cash.filter(c=>c.date===t&&c.type==='in'),c=>c.amount),outT=sum(D.cash.filter(c=>c.date===t&&c.type==='out'),c=>c.amount);
+  const bal=sum(D.cash,c=>c.type==='in'?c.amount:-c.amount),cashOnly=sum(D.cash.filter(c=>c.mode!=='online'),c=>c.type==='in'?c.amount:-c.amount);let lastD='';
+  return`<div class="top"><div class="row"><h1>💵 ${L('cashbook')}</h1></div></div><div class="wrap" style="padding-bottom:150px">
+  <div class="bal"><div class="f1"><div class="note" style="font-weight:700">${L('balance')}</div><div class="v ${bal>=0?'g':'r'}">${bal<0?'-':''}${inr(bal)}</div><div class="note">${L('inHand')} (${L('cash')}): ${cashOnly<0?'-':''}${inr(cashOnly)}</div></div></div>
+  <div class="sum"><div><div class="l">${L('today')} · ${L('cashIn')}</div><div class="v g">${inr(inT)}</div></div><div><div class="l">${L('today')} · ${L('cashOut')}</div><div class="v r">${inr(outT)}</div></div></div>
+  <div class="led"><div class="h"><span>${L('entries')}</span><span>${L('cashOut')}</span><span>${L('cashIn')}</span></div>${all.length?all.map(c=>{const sep=c.date!==lastD?`<div class="dsep">${fdate(c.date)} · ${L('total')} +${inr(sum(D.cash.filter(x=>x.date===c.date&&x.type==='in'),x=>x.amount))} / -${inr(sum(D.cash.filter(x=>x.date===c.date&&x.type==='out'),x=>x.amount))}</div>`:'';lastD=c.date;return sep+`<div class="e" onclick="cashForm(null,'${c.id}')"><div><div style="font-weight:600">${esc(c.note||'—')}</div><div class="rb">${c.mode==='online'?L('online'):L('cash')}</div></div><div class="c ${c.type==='out'?'gv':''}">${c.type==='out'?inr(c.amount):''}</div><div class="c ${c.type==='in'?'gt':''}">${c.type==='in'?inr(c.amount):''}</div></div>`}).join(''):`<div class="empty">—</div>`}</div></div>
+  <div class="bottom2" style="bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:10px"><button class="bgv" onclick="cashForm('out')">${L('cashOut')} −</button><button class="bgt" onclick="cashForm('in')">${L('cashIn')} +</button></div>${nav('cash')}`};
+function cashForm(type,id){const c=id?D.cash.find(x=>x.id===id):{type,amount:'',note:'',date:ymd(),mode:'cash'};let t=c.type,m=c.mode||'cash';
+  sheet(`<div class="seg"><button class="gv ${t==='out'?'on':''}" data-t="out">${L('cashOut')}</button><button class="gt ${t==='in'?'on':''}" data-t="in">${L('cashIn')}</button></div>
+  <label class="fld big"><span>${L('amount')}</span><input id="ca" type="number" inputmode="decimal" step="any" value="${esc(c.amount)}" placeholder="0"></label>
+  <label class="fld"><span>${L('note')}</span><input id="cn" value="${esc(c.note)}"></label>
+  <div class="seg"><button class="nt ${m==='cash'?'on':''}" data-m="cash">${L('cash')}</button><button class="nt ${m==='online'?'on':''}" data-m="online">${L('online')}</button></div>
+  <label class="fld"><span>${L('date')}</span><input id="cd" type="date" value="${esc(c.date)}"></label>
+  <div class="btns">${id?`<button class="btn rd" id="cdel">${L('del')}</button>`:`<button class="btn" data-close>${L('cancel')}</button>`}<button class="btn p" id="csave">${L('save')}</button></div>`,(s,close)=>{
+    s.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{t=b.dataset.t;s.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))});
+    s.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;s.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))});
+    setTimeout(()=>s.querySelector('#ca').focus(),50);
+    s.querySelector('#csave').onclick=()=>{const amount=num(s.querySelector('#ca').value);if(amount<=0)return toast(L('amount')+' ?');const o={type:t,mode:m,amount,note:s.querySelector('#cn').value.trim(),date:s.querySelector('#cd').value||ymd()};if(id)Object.assign(c,o);else{o.id=uid();o.created=Date.now();D.cash.push(o)}persist();close();render();toast(L('saved'))};
+    if(id)s.querySelector('#cdel').onclick=()=>{close();confirmIt(L('confirmDel'),()=>{D.cash=D.cash.filter(x=>x.id!==id);persist();render()})};
+  })}
+
+/* ---------------- reports ---------------- */
+function monthRange(off){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+off);const s=ymd(d);d.setMonth(d.getMonth()+1);d.setDate(0);return[s,ymd(d)]}
+V.reports=()=>{if(!rep.from&&!rep.to){[rep.from,rep.to]=monthRange(0)}
+  const inR=e=>(!rep.from||e.date>=rep.from)&&(!rep.to||e.date<=rep.to);
+  const ps=D.parties.filter(p=>rep.type==='all'||p.type===rep.type);const ids=new Set(ps.map(p=>p.id));
+  const es=D.entries.filter(e=>ids.has(e.partyId)&&inR(e));const gave=sum(es,e=>e.type==='gave'?e.amount:0),got=sum(es,e=>e.type==='got'?e.amount:0);
+  const totGet=sum(ps,p=>Math.max(0,partyBal(p.id))),totGive=sum(ps,p=>Math.max(0,-partyBal(p.id)));
+  const rows=ps.map(p=>({p,b:partyBal(p.id),g:sum(es.filter(e=>e.partyId===p.id&&e.type==='gave'),e=>e.amount),r:sum(es.filter(e=>e.partyId===p.id&&e.type==='got'),e=>e.amount)})).filter(x=>x.b||x.g||x.r).sort((a,b)=>b.b-a.b);
+  const cashIn=sum(D.cash.filter(c=>inR(c)&&c.type==='in'),c=>c.amount),cashOut=sum(D.cash.filter(c=>inR(c)&&c.type==='out'),c=>c.amount);
+  return`<div class="top"><div class="row"><h1>📊 ${L('reports')}</h1></div></div><div class="wrap">
+  <div class="card"><div class="seg" style="grid-template-columns:1fr 1fr 1fr"><button class="nt" onclick="[rep.from,rep.to]=monthRange(0);render()">${L('thisMonth')}</button><button class="nt" onclick="[rep.from,rep.to]=monthRange(-1);render()">${L('lastMonth')}</button><button class="nt" onclick="rep.from='0000-01-01';rep.to='9999-12-31';render()">${L('all')}</button></div>
+  <div class="seg"><label class="fld" style="margin:0"><span>${L('from')}</span><input type="date" value="${rep.from==='0000-01-01'?'':rep.from}" onchange="rep.from=this.value||'0000-01-01';render()"></label><label class="fld" style="margin:0"><span>${L('to')}</span><input type="date" value="${rep.to==='9999-12-31'?'':rep.to}" onchange="rep.to=this.value||'9999-12-31';render()"></label></div>
+  <label class="fld" style="margin:0"><span>${L('type')}</span><select onchange="rep.type=this.value;render()"><option value="all">${L('all')}</option><option value="customer" ${rep.type==='customer'?'selected':''}>${L('customers')}</option><option value="supplier" ${rep.type==='supplier'?'selected':''}>${L('suppliers')}</option></select></label></div>
+  <div class="sum"><div><div class="l">${L('totalGave')}</div><div class="v r">${inr(gave)}</div></div><div><div class="l">${L('totalGot')}</div><div class="v g">${inr(got)}</div></div></div>
+  <div class="card"><h3>${L('netBal')}</h3><div class="rowb"><span>${L('willGet')}</span><b class="g">${inr(totGet)}</b></div><div class="rowb"><span>${L('willGive')}</span><b class="r">${inr(totGive)}</b></div><div class="rowb"><span>${L('cashbook')}: ${L('cashIn')} / ${L('cashOut')}</span><b>${inr(cashIn)} / ${inr(cashOut)}</b></div></div>
+  <div class="list mb">${rows.map(x=>`<div class="item" onclick="location.hash='p-${x.p.id}'"><div class="av">${esc(initials(x.p.name))}</div><div class="f1"><div class="n">${esc(x.p.name)}</div><div class="s">${L('gave')} ${inr(x.g)} · ${L('got')} ${inr(x.r)}</div></div><div class="amt ${x.b>0?'g':x.b<0?'r':''}">${inr(x.b)}<small>${x.b>0?L('willGet'):x.b<0?L('willGive'):L('settled')}</small></div></div>`).join('')||'<div class="empty">—</div>'}</div>
+  <div class="btns" style="margin-top:12px"><button class="btn" onclick="csvAll()">${L('exportCsv')}</button><button class="btn p" onclick="shareSummary()">${L('shareSum')}</button></div></div>${nav('reports')}`};
+function csvAll(){const rows=[['Date','Party','Type','Phone','Details','You gave','You got']];const pm=Object.fromEntries(D.parties.map(p=>[p.id,p]));D.entries.filter(e=>(!rep.from||e.date>=rep.from)&&(!rep.to||e.date<=rep.to)&&pm[e.partyId]&&(rep.type==='all'||pm[e.partyId].type===rep.type)).sort((a,b)=>a.date<b.date?-1:1).forEach(e=>{const p=pm[e.partyId];rows.push([e.date,p.name,p.type,p.phone,e.note,e.type==='gave'?e.amount:'',e.type==='got'?e.amount:''])});saveFile('Khata-report-'+ymd()+'.csv','text/csv',toCsv(rows))}
+function shareSummary(){const ps=D.parties.filter(p=>rep.type==='all'||p.type===rep.type);const lines=ps.map(p=>[p,partyBal(p.id)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([p,b])=>`${p.name}: ${b>0?'+':'-'}${inr(b)}`);shareText(`📒 ${D.biz.name||'Mera Khata'} — ${fdate(ymd())}\n${L('willGet')}: ${inr(sum(ps,p=>Math.max(0,partyBal(p.id))))}\n${L('willGive')}: ${inr(sum(ps,p=>Math.max(0,-partyBal(p.id))))}\n\n${lines.join('\n')}`)}
+
+/* ---------------- settings ---------------- */
+V.settings=()=>`<div class="top"><div class="row"><h1>⚙️ ${L('settings')}</h1></div></div><div class="wrap">
+ <div class="card"><label class="fld"><span>${L('bizName')}</span><input id="bn" value="${esc(D.biz.name)}" placeholder="Sharma Kirana Store"></label><label class="fld"><span>${L('bizPhone')}</span><input id="bp" type="tel" value="${esc(D.biz.phone)}"></label><button class="btn p" style="width:100%" onclick="D.biz.name=$('#bn').value.trim();D.biz.phone=$('#bp').value.trim();persist();toast(L('saved'))">${L('save')}</button></div>
+ <div class="card"><h3>${L('language')}</h3><div class="seg" style="margin:0"><button class="nt ${D.lang==='hi'?'on':''}" onclick="D.lang='hi';persist();render()">हिंदी</button><button class="nt ${D.lang==='en'?'on':''}" onclick="D.lang='en';persist();render()">English</button></div></div>
+ <div class="card"><h3>🔒 ${L('pinLock')}</h3>${D.pin?`<button class="btn rd" style="width:100%" onclick="D.pin='';persist();render();toast(L('saved'))">${L('removePin')}</button>`:`<div class="search" style="margin:0"><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button class="btn p" style="flex:none" onclick="const v=$('#np').value;if(!/^\\d{4}$/.test(v))return toast('4 digits');D.pin=v;unlocked=true;persist();render();toast(L('saved'))">${L('setPin')}</button></div>`}</div>
+ <div class="card"><h3>💾 Backup</h3><p class="note" style="margin-top:0">${L('about')}</p><div class="btns"><button class="btn" onclick="saveFile('MeraKhata-backup-'+ymd()+'.json','application/json',JSON.stringify(D))">${L('backup')}</button><label class="btn" style="text-align:center">${L('restore')}<input type="file" accept=".json,application/json,text/plain,*/*" hidden onchange="restore(this)"></label></div></div>
+ <div class="card"><button class="btn rd" style="width:100%" onclick="confirmIt(L('erase')+'?',()=>{const l=D.lang;D=blank();D.lang=l;persist();location.hash='home';render()})">${L('erase')}</button></div>
+ <p class="note" style="text-align:center">Mera Khata v1.0 · ${D.parties.length} parties · ${D.entries.length} ${L('entries')}</p></div>${nav('settings')}`;
+function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.parties)throw 0;D=Object.assign(blank(),d);persist();render();toast(L('restoreOk'))}catch(e){toast(L('badFile'))}};r.readAsText(f)}
+
+/* ---------------- PIN lock ---------------- */
+let unlocked=false;
+function showPin(){if($('.pin'))return;let v='';const el=document.createElement('div');el.className='pin';const draw=()=>{el.innerHTML=`<div style="font-size:40px">📒</div><div style="font-weight:800;font-size:18px">${L('enterPin')}</div><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<v.length?'f':''}"></i>`).join('')}</div><div class="kp">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div>`};draw();
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k==='⌫')v=v.slice(0,-1);else if(v.length<4)v+=k;draw();if(v.length===4){if(v===D.pin){unlocked=true;el.remove()}else{v='';draw();toast(L('wrongPin'))}}});document.body.appendChild(el)}
+
+render();
+</script>
+</body>
+</html>
